@@ -33,7 +33,7 @@ header {
     text-align: center;
 }
 
-header h1 {
+header h1 { color: #C42C3D;
     margin: 0;
     font-size: clamp(1.5rem, 3.5vw, 2.25rem);
 }
