@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calcule a quantidade de blocos, materiais para reboco e concreto para sua obra.">
+    <title>Calculadora | Prumo Engenharia e Construções</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <img src="logo extendido branco.png" alt="Logo da Prumo Engenharia e Construções" class="logo">
+        <h1>Calculadora</h1>
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="Servicos.html">Serviços</a></li>
+                <li><a href="Contato.html">Contato</a></li>
+                <li><a href="Orcamento.html">Orçamento</a></li>
+                <li><a href="Calculadora.html" aria-current="page">Calculadora</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="calculadoras">
+            <section aria-labelledby="calculadora-titulo">
+                <h2 id="calculadora-titulo">Blocos e tijolos</h2>
+                <p>Informe a área e escolha o material para estimar a quantidade de peças.</p>
+
+                <form class="calculadora-blocos" id="calculadora-blocos">
+                    <div class="campo">
+                        <label for="area-blocos">Área da parede (m²)</label>
+                        <input type="number" id="area-blocos" name="area_blocos" min="0" step="any" inputmode="decimal" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="material">Material</label>
+                        <select id="material" name="material">
+                            <option value="cimento">Bloco de cimento 19 × 19 × 39 cm</option>
+                            <option value="ceramico">Tijolo cerâmico 19 × 19 × 29 cm</option>
+                        </select>
+                    </div>
+                </form>
+
+                <p class="ajuda">Estimativa com junta de assentamento de 1 cm: 12,5 blocos ou 16,67 tijolos por m². Não inclui perdas nem desconta portas e janelas.</p>
+                <p class="resultado-calculo" id="resultado-blocos" aria-live="polite"></p>
+            </section>
+
+            <section aria-labelledby="calculadora-reboco-titulo">
+                <h2 id="calculadora-reboco-titulo">Reboco</h2>
+                <p>Informe a área a rebocar para estimar os materiais.</p>
+
+                <form class="calculadora-reboco" id="calculadora-reboco">
+                    <div class="campo">
+                        <label for="area-reboco">Área a rebocar (m²)</label>
+                        <input type="number" id="area-reboco" name="area_reboco" min="0" step="any" inputmode="decimal" required>
+                    </div>
+                </form>
+
+                <p class="ajuda">Cálculo fixo com espessura de referência de 20 mm e traço 1:6 (cimento:areia) por volume. A NBR 13749 prevê faixas de 5–20 mm para paredes internas e 20–30 mm para externas, mas não fixa um traço único. Estimativa sem perdas, com fator de volume seco 1,33 e massa unitária do cimento de 1.440 kg/m³. A dose inicial do aditivo plastificante Quartzolit é 100 ml por saco de cimento de 50 kg, conforme a <a href="https://quartzolit.weber/files/br/2017-06/aditivo_plastificante_quartzolit.pdf" target="_blank" rel="noopener noreferrer">ficha técnica do fabricante</a>; o aditivo líquido não é cal hidratada.</p>
+                <p class="resultado-calculo" id="resultado-reboco" aria-live="polite"></p>
+            </section>
+
+            <section aria-labelledby="calculadora-concreto-titulo">
+                <h2 id="calculadora-concreto-titulo">Concreto</h2>
+                <p>Informe as dimensões da peça para estimar o volume e os materiais.</p>
+
+                <form class="calculadora-concreto" id="calculadora-concreto">
+                    <div class="campo">
+                        <label for="comprimento-concreto">Comprimento (m)</label>
+                        <input type="number" id="comprimento-concreto" name="comprimento_concreto" min="0" step="any" inputmode="decimal" required>
+                    </div>
+                    <div class="campo">
+                        <label for="largura-concreto">Largura (m)</label>
+                        <input type="number" id="largura-concreto" name="largura_concreto" min="0" step="any" inputmode="decimal" required>
+                    </div>
+                    <div class="campo">
+                        <label for="altura-concreto">Altura/espessura (m)</label>
+                        <input type="number" id="altura-concreto" name="altura_concreto" min="0" step="any" inputmode="decimal" required>
+                    </div>
+                </form>
+
+                <p class="ajuda">Referência de consumo da composição <a href="https://orcamentor.com/composicao/94965" target="_blank" rel="noopener noreferrer">SINAPI 94965</a>: traço indicativo 1:2,3:2,7 em massa seca (cimento:areia média:brita 1), com relação água/cimento de 0,56. Para atingir o fck pretendido, o traço deve ser validado por estudo de dosagem com os agregados disponíveis na região da obra; o fck de projeto deve ser confirmado pelo responsável técnico.</p>
+                <p class="resultado-calculo" id="resultado-concreto" aria-live="polite"></p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Prumo Engenharia e Construções</strong></p>
+    </footer>
+
+    <script>
+        const areaBlocosInput = document.getElementById("area-blocos");
+        const areaRebocoInput = document.getElementById("area-reboco");
+        const materialSelect = document.getElementById("material");
+        const resultadoBlocos = document.getElementById("resultado-blocos");
+        const resultadoReboco = document.getElementById("resultado-reboco");
+        const comprimentoConcretoInput = document.getElementById("comprimento-concreto");
+        const larguraConcretoInput = document.getElementById("largura-concreto");
+        const alturaConcretoInput = document.getElementById("altura-concreto");
+        const resultadoConcreto = document.getElementById("resultado-concreto");
+
+        function calcularBlocos() {
+            const area = Number(areaBlocosInput.value);
+            if (areaBlocosInput.value === "" || !Number.isFinite(area) || area <= 0) {
+                resultadoBlocos.textContent = "Informe uma área maior que zero para ver a quantidade estimada.";
+                return;
+            }
+
+            const quantidade = materialSelect.value === "cimento"
+                ? Math.ceil(area * 12.5)
+                : Math.ceil(area * 50 / 3);
+            const material = materialSelect.options[materialSelect.selectedIndex].text;
+            resultadoBlocos.textContent = `Estimativa: ${quantidade.toLocaleString("pt-BR")} peças de ${material.toLowerCase()} para ${area.toLocaleString("pt-BR")} m².`;
+        }
+
+        function calcularMateriaisReboco() {
+            const area = Number(areaRebocoInput.value);
+            if (areaRebocoInput.value === "" || !Number.isFinite(area) || area <= 0) {
+                resultadoReboco.textContent = "Informe uma área maior que zero para estimar os materiais.";
+                return;
+            }
+
+            const volumeArgamassaSeca = area * (20 / 1000) * 1.33;
+            const volumeCimento = volumeArgamassaSeca / 7;
+            const volumeAreia = volumeArgamassaSeca * 6 / 7;
+            const cimentoKg = volumeCimento * 1440;
+            const aditivoMl = cimentoKg * 100 / 50;
+            const numero = (valor, casasDecimais) => valor.toLocaleString("pt-BR", { maximumFractionDigits: casasDecimais });
+
+            resultadoReboco.textContent = `Estimativa para ${numero(area, 2)} m²: ${numero(cimentoKg, 2)} kg de cimento, ${numero(volumeAreia, 3)} m³ de areia e ${numero(aditivoMl, 2)} ml de aditivo plastificante Quartzolit.`;
+        }
+
+        function calcularConcreto() {
+            const comprimento = Number(comprimentoConcretoInput.value);
+            const largura = Number(larguraConcretoInput.value);
+            const altura = Number(alturaConcretoInput.value);
+            const dimensoes = [comprimentoConcretoInput.value, larguraConcretoInput.value, alturaConcretoInput.value];
+
+            if (dimensoes.some(valor => valor === "") || ![comprimento, largura, altura].every(valor => Number.isFinite(valor) && valor > 0)) {
+                resultadoConcreto.textContent = "Informe comprimento, largura e altura maiores que zero.";
+                return;
+            }
+
+            const volume = comprimento * largura * altura;
+            const cimentoKg = volume * 362.6579;
+            const areiaM3 = volume * 0.7229;
+            const britaM3 = volume * 0.5934;
+            const aguaLitros = cimentoKg * 0.56;
+            const numero = (valor, casasDecimais) => valor.toLocaleString("pt-BR", { maximumFractionDigits: casasDecimais });
+
+            resultadoConcreto.textContent = `Estimativa para ${numero(volume, 3)} m³: ${numero(cimentoKg, 2)} kg de cimento, ${numero(areiaM3, 3)} m³ de areia média, ${numero(britaM3, 3)} m³ de brita 1 e ${numero(aguaLitros, 1)} L de água.`;
+        }
+
+        areaBlocosInput.addEventListener("input", calcularBlocos);
+        materialSelect.addEventListener("change", calcularBlocos);
+        areaRebocoInput.addEventListener("input", calcularMateriaisReboco);
+        comprimentoConcretoInput.addEventListener("input", calcularConcreto);
+        larguraConcretoInput.addEventListener("input", calcularConcreto);
+        alturaConcretoInput.addEventListener("input", calcularConcreto);
+    </script>
+</body>
+</html>

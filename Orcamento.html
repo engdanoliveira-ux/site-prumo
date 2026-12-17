@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicite um orçamento para seu projeto com a Prumo Engenharia e Construções.">
+    <title>Solicitar orçamento | Prumo Engenharia e Construções</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="pagina-orcamento">
+    <header>
+        <img src="logo extendido branco.png" alt="Logo da Prumo Engenharia e Construções" class="logo">
+        <h1>Solicitar orçamento</h1>
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="Servicos.html">Serviços</a></li>
+                <li><a href="Contato.html">Contato</a></li>
+                <li><a href="Orcamento.html" aria-current="page">Orçamento</a></li>
+                <li><a href="Calculadora.html">Calculadora</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section aria-labelledby="formulario-orcamento">
+            <h2 id="formulario-orcamento">Conte-nos sobre seu projeto</h2>
+            <p>Preencha os campos para solicitar um orçamento. Os campos marcados com * são obrigatórios.</p>
+
+            <form action="#" method="post" enctype="multipart/form-data">
+                <fieldset>
+                    <legend>Dados para contato e do projeto</legend>
+
+                    <div class="campo">
+                        <label for="nome">Nome <span class="obrigatorio" aria-hidden="true">*</span></label>
+                        <input type="text" id="nome" name="nome" autocomplete="name" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail <span class="obrigatorio" aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone ou WhatsApp <span class="obrigatorio" aria-hidden="true">*</span></label>
+                        <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipo-projeto">Tipo de projeto <span class="obrigatorio" aria-hidden="true">*</span></label>
+                        <input type="text" id="tipo-projeto" name="tipo_projeto" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="descricao">Descreva seu projeto <span class="obrigatorio" aria-hidden="true">*</span></label>
+                        <textarea id="descricao" name="descricao" required></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label for="arquivos">Projetos e documentos</label>
+                        <input
+                            type="file"
+                            id="arquivos"
+                            name="arquivos[]"
+                            multiple
+                            accept=".pdf,.dwg,.dxf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip"
+                            aria-describedby="ajuda-arquivos">
+                        <p class="ajuda" id="ajuda-arquivos">
+                            Você pode selecionar vários arquivos PDF, desenhos, documentos, planilhas ou imagens.
+                        </p>
+                    </div>
+
+                    <button type="submit">Enviar solicitação</button>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Prumo Engenharia e Construções</strong></p>
+    </footer>
+</body>
+</html>
